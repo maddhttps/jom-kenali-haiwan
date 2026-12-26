@@ -1,7 +1,3 @@
-/* Data kandungan. Tambah/ubah haiwan di sini sahaja.
-   Gambar haiwan: assets/animals/<id>.png
-   label/line/dot = kedudukan dalam unit stage 180x300 (asal usul kiri atas).
-   label  = kotak teks. line = garisan penunjuk. dot = titik pada bahagian badan. */
 window.APP_DATA = {
   habitats: {
     darat:  { name: 'Dunia Darat',  title: 'DUNIA DARAT',  colors: ['#cdeeb0', '#7cc65a'], animals: ['burung', 'kerbau', 'rusa'],
@@ -129,14 +125,6 @@ window.APP_DATA = {
   }
 };
 
-/* Kuiz: 3 tahap (Mudah, Sederhana, Susah), 10 soalan setiap tahap.
-   Gambar dalam assets/quiz/<folder>/Soalan_<nn>/:
-     soalan.png   -> kotak soalan
-     gambar.png   -> gambar haiwan
-     A.png..D.png -> gambar pilihan jawapan
-   q / options = teks untuk pembaca skrin & paparan ganti jika gambar tiada.
-   answer = indeks pilihan betul (0=A, 1=B, 2=C, 3=D).
-   Tukar soalan: ganti fail gambar dalam folder itu, atau edit senarai di bawah. */
 window.QUIZ = {
   levels: [
     { id: 'mudah', name: 'Mudah', desc: 'Nama haiwan', folder: 'Mudah', qs: [
@@ -178,20 +166,6 @@ window.QUIZ = {
   ]
 };
 
-/* Aktiviti "Seret dan Lepas": 3 tahap (Mudah, Sederhana, Susah), 5 pasangan setiap tahap.
-   mode:
-     'feature' -> (Mudah) seret chip ciri (cth. "Cangkerang") ke kad haiwan.
-                  Gambar kad: assets/animals/<id>.png (sama seperti gambar info haiwan).
-     'word'    -> (Sederhana) seret chip ayat ke kad haiwan.
-                  Gambar kad: assets/seret/<id>-kad.png (jika ada), jika tiada assets/animals/<id>.png.
-                  Gambar chip: assets/seret/<id>-chip.png atau assets/seret/<bahagian>.png (pilihan).
-     'sound'   -> (Susah) seret chip gambar haiwan ke kad "letak bunyi ...".
-                  Gambar chip: assets/animals/<id>.png (sama seperti gambar info haiwan).
-                  Bunyi: letak fail di assets/suara/<id>.mp3 (cth. buaya.mp3).
-   pairs: { animal: '<id dalam APP_DATA.animals>', text?, part? }
-     animal = jawapan yang betul untuk kad; text = label chip (mode feature / word);
-     part   = nama fail gambar chip pilihan dalam assets/seret/<part>.png (mode word).
-   Tukar soalan: edit senarai pairs di bawah. Kekalkan 5 pasangan supaya muat satu skrin. */
 window.SERET = {
   levels: [
     { id: 'mudah', name: 'Mudah', desc: 'Ciri tubuh badan', mode: 'feature',
