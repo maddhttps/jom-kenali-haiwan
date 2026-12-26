@@ -148,8 +148,8 @@ window.QUIZ = {
       { q: 'Apakah bahagian panjang yang menghubungkan kepala dengan badan zirafah?', options: ['Telinga', 'Ekor', 'Kaki', 'Leher'], answer: 3 },
       { q: 'Apakah bahagian bercabang pada kepala rusa jantan?', options: ['Tanduk', 'Sayap', 'Cakar', 'Sirip'], answer: 0 },
       { q: 'Apakah nama bahagian panjang di belakang badan buaya?', options: ['Paruh', 'Leher', 'Ekor', 'Tanduk'], answer: 2 },
-      { q: 'Apakah nama bahagian di sisi badan penguin yang berbentuk seperti sirip?', options: ['Sayap', 'Sisik', 'Tanduk', 'Misai'], answer: 0 },
-      { q: 'Apakah nama bulu halus di sekitar muncung anjing laut?', options: ['Ekor', 'Sayap', 'Kaki', 'Misai'], answer: 3 }
+      { q: 'Apakah nama bahagian di sisi badan penguin yang berbentuk seperti sirip?', options: ['Ekor', 'Sayap', 'Kaki', 'Paruh'], answer: 1 },
+      { q: 'Apakah nama bulu halus di sekitar muncung anjing laut?', options: ['Surai', 'Sisik', 'Tanduk', 'Misai'], answer: 3 }
     ] },
     { id: 'susah', name: 'Susah', desc: 'Fungsi & ciri', folder: 'Susah', qs: [
       { q: 'Mengapakah zirafah mempunyai leher yang panjang?', options: ['Untuk mencapai daun tinggi', 'Untuk berenang', 'Untuk menggali tanah', 'Untuk terbang'], answer: 0 },
