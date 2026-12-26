@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jom Kenali Haiwan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind play CDN: sesuai untuk development. Untuk production, guna Tailwind CLI. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage" class="stage">
+
+    <!-- ===== START ===== -->
+    <section data-screen="start" class="screen screen-start is-active" data-img="assets/bg-start.jpg|assets/bg-start.jpeg">
+      <h1 class="start-title">Jom Kenali Haiwan</h1>
+      <p class="start-emoji" aria-hidden="true">🦊 🐰 🐘 🐠</p>
+
+      <button id="btn-music" type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28"
+              data-img="assets/ui/btn-music.png" aria-label="Pasang atau matikan muzik" aria-pressed="false">
+        <span class="fb" aria-hidden="true">♪</span>
+      </button>
+      <button id="btn-info" type="button" class="pos icon-img" style="--x:149;--y:8;--w:28;--h:28"
+              data-img="assets/ui/btn-info.png" aria-label="Maklumat aplikasi">
+        <span class="fb" aria-hidden="true">i</span>
+      </button>
+
+      <button type="button" class="pos btn-mula" style="--x:35;--y:247;--w:110;--h:27;--fs:13" data-go="menu">MULA</button>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section data-screen="menu" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="start"
+              data-img="assets/ui/btn-back.png" aria-label="Kembali">
+        <span class="fb" aria-hidden="true">‹</span>
+      </button>
+
+      <div class="pos logo" style="--x:32;--y:20;--w:116;--h:48" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan">
+        <span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span>
+      </div>
+
+      <div class="pos panda" style="--x:21;--y:78;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda">
+        <span class="fb" aria-hidden="true">🐼</span>
+      </div>
+      <div class="pos bubble" style="--x:50;--y:81;--w:112;--h:20">
+        <b>Hai pengembara!</b>
+        <span>Jom belajar dan bermain bersama !</span>
+      </div>
+
+      <button type="button" class="pos banner banner-peta" style="--x:40;--y:115;--w:99;--h:80;--fs:11" data-go="peta"
+              data-img="assets/ui/banner-peta-safari.png|assets/ui/btn_peta_safari.png" aria-label="Peta Safari">
+        <span class="fb" aria-hidden="true">Peta Safari</span>
+      </button>
+      <button type="button" class="pos banner banner-aktiviti" style="--x:36;--y:180;--w:105;--h:82;--fs:11" data-go="aktiviti"
+              data-img="assets/ui/banner-aktiviti.png|assets/ui/btn_aktiviti.png" aria-label="Aktiviti">
+        <span class="fb" aria-hidden="true">Aktiviti</span>
+      </button>
+    </section>
+
+    <!-- ===== PETA SAFARI (Figma: Frame 3) ===== -->
+    <section data-screen="peta" class="screen screen-peta" data-img="assets/bg-peta.png|assets/bg_peta.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="menu"
+              data-img="assets/ui/btn-back.png" aria-label="Kembali">
+        <span class="fb" aria-hidden="true">‹</span>
+      </button>
+      <div class="pos panda" style="--x:38;--y:8;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda">
+        <span class="fb" aria-hidden="true">🐼</span>
+      </div>
+      <div class="pos bubble bubble-tight" style="--x:67;--y:11;--w:110;--h:20">
+        <b>Jom terokai dunia haiwan!</b>
+        <span>Tekan tempat kegemaran kamu.</span>
+      </div>
+
+      <button type="button" class="pos map-btn map-darat" style="--x:76;--y:45;--w:74;--h:35;--fs:9" data-go="habitat/darat"
+              data-img="assets/ui/map-darat.png|assets/ui/btn_darat.png" aria-label="Dunia Darat"><span class="map-label" aria-hidden="true">Dunia Darat</span><span class="fb" aria-hidden="true">Dunia Darat</span></button>
+      <button type="button" class="pos map-btn map-laut" style="--x:29;--y:114;--w:74;--h:35;--fs:9" data-go="habitat/laut"
+              data-img="assets/ui/map-laut.png|assets/ui/btn_laut.png" aria-label="Dunia Laut"><span class="map-label" aria-hidden="true">Dunia Laut</span><span class="fb" aria-hidden="true">Dunia Laut</span></button>
+      <button type="button" class="pos map-btn map-padang" style="--x:91;--y:164;--w:74;--h:40;--fs:9" data-go="habitat/padang"
+              data-img="assets/ui/map-padang.png|assets/ui/btn_padang.png" aria-label="Dunia Padang"><span class="map-label" aria-hidden="true">Dunia Padang</span><span class="fb" aria-hidden="true">Dunia Padang</span></button>
+      <button type="button" class="pos map-btn map-kutub" style="--x:15;--y:216;--w:74;--h:40;--fs:9" data-go="habitat/kutub"
+              data-img="assets/ui/map-kutub.png|assets/ui/btn_kutub.png" aria-label="Dunia Kutub"><span class="map-label" aria-hidden="true">Dunia Kutub</span><span class="fb" aria-hidden="true">Dunia Kutub</span></button>
+    </section>
+
+    <!-- ===== SENARAI HAIWAN MENGIKUT HABITAT (templat; diisi oleh JS) ===== -->
+    <section data-screen="habitat" id="scr-habitat" class="screen screen-dyn">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="peta"
+              data-img="assets/ui/btn-back.png" aria-label="Kembali">
+        <span class="fb" aria-hidden="true">‹</span>
+      </button>
+      <h2 id="h-title" class="pos h-title" style="--x:12;--y:52;--w:156;--h:35;--fs:19"></h2>
+      <p id="h-desc" class="pos h-desc" style="--x:11;--y:81;--w:142;--h:25;--fs:6.5"></p>
+      <div id="h-chips"></div>
+    </section>
+
+    <!-- ===== BUTIRAN HAIWAN (templat; diisi oleh JS) ===== -->
+    <section data-screen="haiwan" id="scr-haiwan" class="screen screen-dyn">
+      <button id="d-back" type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="peta"
+              data-img="assets/ui/btn-back.png" aria-label="Kembali">
+        <span class="fb" aria-hidden="true">‹</span>
+      </button>
+      <h2 id="d-title" class="pos d-title" style="--x:52;--y:16;--w:125;--h:27;--fs:17"></h2>
+      <div id="d-dyn"></div>
+    </section>
+
+    <!-- ===== AKTIVITI, KUIZ, MARKAH ===== -->
+    <section data-screen="aktiviti" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="menu" data-img="assets/ui/btn-back.png" aria-label="Kembali"><span class="fb" aria-hidden="true">‹</span></button>
+      <button type="button" class="pos icon-img" style="--x:144;--y:7;--w:28;--h:28" data-go="menu" data-img="assets/ui/btn-home.png" aria-label="Menu"><span class="fb" aria-hidden="true">⌂</span></button>
+      <div class="pos logo" style="--x:32;--y:20;--w:116;--h:48" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan"><span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span></div>
+      <div class="pos panda" style="--x:21;--y:78;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda"><span class="fb" aria-hidden="true">🐼</span></div>
+      <div class="pos bubble" style="--x:46;--y:81;--w:108;--h:20"><b>Hai pengembara!</b><span>Jom pilih aktiviti yang anda inginkan !</span></div>
+      <button type="button" class="pos banner banner-aktiviti" style="--x:34;--y:115;--w:110;--h:95;--fs:11" data-go="kuiz" data-img="assets/ui/banner-kuiz.png" aria-label="Kuiz"><span class="fb" aria-hidden="true">Kuiz</span></button>
+      <button type="button" class="pos banner banner-seret" style="--x:21;--y:179;--w:135;--h:110;--fs:11" data-go="seret" data-img="assets/ui/banner-seret.png" aria-label="Seret dan Padankan"><span class="fb" aria-hidden="true">Seret dan Padankan</span></button>
+    </section>
+
+    <!-- ===== SERET DAN LEPAS: PILIH TAHAP ===== -->
+    <section data-screen="seret" id="scr-seret" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="aktiviti" data-img="assets/ui/btn-back.png" aria-label="Kembali"><span class="fb" aria-hidden="true">‹</span></button>
+      <button type="button" class="pos icon-img" style="--x:147;--y:7;--w:28;--h:28" data-go="menu" data-img="assets/ui/btn-home.png" aria-label="Menu"><span class="fb" aria-hidden="true">⌂</span></button>
+      <div class="pos logo" style="--x:32;--y:8;--w:116;--h:48" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan"><span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span></div>
+      <div class="pos panda" style="--x:21;--y:58;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda"><span class="fb" aria-hidden="true">🐼</span></div>
+      <div class="pos bubble bubble-tight" style="--x:50;--y:61;--w:112;--h:20"><b>Pilih tahap seret!</b><span>Setiap tahap ada 5 pasangan.</span></div>
+
+      <button type="button" class="pos level-btn lv-mudah" style="--x:16;--y:97;--w:148;--h:49" data-go="seret-main/mudah" aria-label="Tahap Mudah. Ciri tubuh badan. 5 pasangan.">
+        <span class="lv-badge" aria-hidden="true">⭐</span>
+        <span class="lv-text"><b>Mudah</b><small>5 pasangan • Ciri badan</small></span>
+        <span class="lv-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="pos level-btn lv-sederhana" style="--x:16;--y:152;--w:148;--h:49" data-go="seret-main/sederhana" aria-label="Tahap Sederhana. Bahagian badan. 5 pasangan.">
+        <span class="lv-badge" aria-hidden="true">⭐⭐</span>
+        <span class="lv-text"><b>Sederhana</b><small>5 pasangan • Bahagian badan</small></span>
+        <span class="lv-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="pos level-btn lv-susah" style="--x:16;--y:207;--w:148;--h:49" data-go="seret-main/susah" aria-label="Tahap Susah. Bunyi haiwan. 5 pasangan.">
+        <span class="lv-badge" aria-hidden="true">⭐⭐⭐</span>
+        <span class="lv-text"><b>Susah</b><small>5 pasangan • Bunyi haiwan</small></span>
+        <span class="lv-go" aria-hidden="true">›</span>
+      </button>
+    </section>
+
+    <!-- ===== SERET DAN LEPAS: MAIN (tahap dimainkan; diisi oleh js/seret.js) ===== -->
+    <section data-screen="seret-main" id="scr-seret-main" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:4;--w:24;--h:24" data-go="seret" data-img="assets/ui/btn-back.png" aria-label="Kembali ke pilihan tahap"><span class="fb" aria-hidden="true">‹</span></button>
+      <button type="button" class="pos icon-img" style="--x:153;--y:4;--w:24;--h:24" data-go="menu" data-img="assets/ui/btn-home.png" aria-label="Menu"><span class="fb" aria-hidden="true">⌂</span></button>
+      <div class="pos logo logo-sm" style="--x:34;--y:2;--w:112;--h:30" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan"><span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span></div>
+      <div class="pos panda" style="--x:9;--y:30;--w:24;--h:24" data-img="assets/ui/panda.png" role="img" aria-label="Panda"><span class="fb" aria-hidden="true">🐼</span></div>
+      <div class="pos bubble bubble-wrap" style="--x:40;--y:31;--w:126;--h:22"><b>Jom main bersama!</b><span id="sd-hint">Seret jawapan ke haiwan yang betul.</span></div>
+      <div id="sd-cards"></div>
+      <div id="sd-pool" class="sd-pool"></div>
+      <button id="sd-check" type="button" class="pos btn-hantar"
+              style="--x:59;--y:261;--w:62;--h:32;--fs:10"
+              data-img="assets/ui/btn-hantar.png|assets/ui/btn-hantar.png"
+              data-img-lagi="assets/ui/btn-main-lagi.png|assets/ui/btn-cuba-lagi.png"
+              aria-label="Hantar"><span class="fb" aria-hidden="true">Hantar</span></button>
+    </section>
+
+    <!-- ===== KUIZ: PILIH TAHAP ===== -->
+    <section data-screen="kuiz" id="scr-kuiz" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="aktiviti" data-img="assets/ui/btn-back.png" aria-label="Kembali"><span class="fb" aria-hidden="true">‹</span></button>
+      <button type="button" class="pos icon-img" style="--x:147;--y:7;--w:28;--h:28" data-go="menu" data-img="assets/ui/btn-home.png" aria-label="Menu"><span class="fb" aria-hidden="true">⌂</span></button>
+      <div class="pos logo" style="--x:32;--y:8;--w:116;--h:48" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan"><span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span></div>
+      <div class="pos panda" style="--x:21;--y:58;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda"><span class="fb" aria-hidden="true">🐼</span></div>
+      <div class="pos bubble bubble-tight" style="--x:50;--y:61;--w:112;--h:20"><b>Pilih tahap kuiz!</b><span>Setiap tahap ada 10 soalan.</span></div>
+
+      <button type="button" class="pos level-btn lv-mudah" style="--x:16;--y:97;--w:148;--h:49" data-go="soalan/mudah" aria-label="Tahap Mudah. Nama haiwan. 10 soalan.">
+        <span class="lv-badge" aria-hidden="true">⭐</span>
+        <span class="lv-text"><b>Mudah</b><small>10 soalan • Nama haiwan</small></span>
+        <span class="lv-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="pos level-btn lv-sederhana" style="--x:16;--y:152;--w:148;--h:49" data-go="soalan/sederhana" aria-label="Tahap Sederhana. Bahagian badan. 10 soalan.">
+        <span class="lv-badge" aria-hidden="true">⭐⭐</span>
+        <span class="lv-text"><b>Sederhana</b><small>10 soalan • Bahagian badan</small></span>
+        <span class="lv-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="pos level-btn lv-susah" style="--x:16;--y:207;--w:148;--h:49" data-go="soalan/susah" aria-label="Tahap Susah. Fungsi dan ciri haiwan. 10 soalan.">
+        <span class="lv-badge" aria-hidden="true">⭐⭐⭐</span>
+        <span class="lv-text"><b>Susah</b><small>10 soalan • Fungsi &amp; ciri</small></span>
+        <span class="lv-go" aria-hidden="true">›</span>
+      </button>
+    </section>
+
+    <!-- ===== KUIZ: SOALAN (tahap dimainkan; diisi oleh js/kuiz.js) ===== -->
+    <section data-screen="soalan" id="scr-soalan" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:3;--y:8;--w:28;--h:28" data-go="kuiz" data-img="assets/ui/btn-back.png" aria-label="Kembali ke pilihan tahap"><span class="fb" aria-hidden="true">‹</span></button>
+      <button type="button" class="pos icon-img" style="--x:147;--y:7;--w:28;--h:28" data-go="menu" data-img="assets/ui/btn-home.png" aria-label="Menu"><span class="fb" aria-hidden="true">⌂</span></button>
+      <div class="pos logo" style="--x:32;--y:8;--w:116;--h:48" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan"><span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span></div>
+      <div class="pos panda" style="--x:21;--y:58;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda"><span class="fb" aria-hidden="true">🐼</span></div>
+      <div class="pos bubble bubble-tight" style="--x:50;--y:61;--w:112;--h:20"><b id="q-level">Kuiz</b><span id="q-hint">Pilih jawapan yang betul.</span></div>
+      <p id="q-text" class="pos q-box" style="--x:15;--y:89;--w:150;--h:29.5;--fs:6.4"></p>
+      <div id="q-img" class="pos q-img" style="--x:45;--y:121;--w:90;--h:60" role="img" aria-label="Gambar soalan"></div>
+      <button type="button" class="pos opt" style="--x:7.5;--y:184;--w:81;--h:31.4;--fs:7.5"><i>A</i><span></span></button>
+      <button type="button" class="pos opt" style="--x:7.5;--y:219;--w:81;--h:31.4;--fs:7.5"><i>B</i><span></span></button>
+      <button type="button" class="pos opt" style="--x:91.5;--y:184;--w:81;--h:31.4;--fs:7.5"><i>C</i><span></span></button>
+      <button type="button" class="pos opt" style="--x:91.5;--y:219;--w:81;--h:31.4;--fs:7.5"><i>D</i><span></span></button>
+      <div id="q-progress" class="pos q-progress" style="--x:8;--y:268;--w:132;--h:28">
+        <span class="qp-label">Soalan <b id="q-num">1/10</b></span>
+        <span class="qp-dots" id="q-dots" aria-hidden="true"></span>
+      </div>
+      <button id="q-next" type="button" class="pos icon-img" style="--x:149;--y:268;--w:28;--h:28" data-img="assets/ui/btn-next.png" aria-label="Seterusnya" hidden><span class="fb" aria-hidden="true">›</span></button>
+    </section>
+
+    <section data-screen="markah" class="screen screen-main" data-img="assets/bg-main.jpg|assets/bg-main.png">
+      <button type="button" class="pos icon-img" style="--x:5;--y:7;--w:28;--h:28" data-go="aktiviti" data-img="assets/ui/btn-back.png" aria-label="Kembali"><span class="fb" aria-hidden="true">‹</span></button>
+      <button type="button" class="pos icon-img" style="--x:144;--y:7;--w:28;--h:28" data-go="menu" data-img="assets/ui/btn-home.png" aria-label="Menu"><span class="fb" aria-hidden="true">⌂</span></button>
+      <div class="pos logo" style="--x:32;--y:20;--w:116;--h:48" data-img="assets/ui/logo.png" role="img" aria-label="Jom Kenali Haiwan"><span class="fb" aria-hidden="true">Jom Kenali<br>Haiwan</span></div>
+      <div class="pos panda" style="--x:17;--y:78;--w:27;--h:27" data-img="assets/ui/panda.png" role="img" aria-label="Panda"><span class="fb" aria-hidden="true">🐼</span></div>
+      <div class="pos bubble bubble-tight" style="--x:46;--y:81;--w:113;--h:20"><b>Wah, tahniah pengembara!</b></div>
+      <div id="m-score" class="pos m-pill" style="--x:56;--y:116;--w:68;--h:50;--fs:17"></div>
+      <div id="m-msg" class="pos m-pill" style="--x:18;--y:173;--w:144;--h:39;--fs:13"></div>
+      <button id="m-again" type="button" class="pos btn-lagi" style="--x:46;--y:226;--w:92;--h:28;--fs:10" data-go="kuiz">Cuba Lagi?</button>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+
+  <dialog id="dlg-info" class="dlg" aria-labelledby="dlg-info-title">
+    <h2 id="dlg-info-title" class="text-2xl font-extrabold mb-2">Tentang Jom Kenali Haiwan</h2>
+    <p class="mb-4">Tekan <strong>MULA</strong>, pilih tempat di peta, kemudian kenali haiwan dan bahagian badannya.</p>
+    <form method="dialog" class="flex justify-end">
+      <button class="btn-small" autofocus>Tutup</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-video" class="dlg" aria-label="Video haiwan">
+    <video id="video" controls playsinline style="width:100%"></video>
+    <p id="video-msg" class="mb-2" hidden>Video belum ada.</p>
+    <form method="dialog" class="flex justify-end mt-3">
+      <button class="btn-small" autofocus>Tutup</button>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/kuiz.js"></script>
+  <script src="js/seret.js"></script>
+</body>
+</html>
