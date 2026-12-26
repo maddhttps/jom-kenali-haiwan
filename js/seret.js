@@ -149,6 +149,7 @@
         if (player.src !== abs) player.src = abs;
         player.currentTime = 0;
         currentSound = animal;
+        if (typeof window.pauseBgm === 'function') window.pauseBgm();
         player.play().catch(() => {});
       } catch (_) { }
     });

@@ -73,12 +73,18 @@
   const video = document.getElementById('video');
   const videoMsg = document.getElementById('video-msg');
   function openVideo(id) {
+    const bgm = document.getElementById('bgm');
+    if (bgm) bgm.pause();
     videoMsg.hidden = true;
     video.hidden = false;
     video.onerror = () => { video.hidden = true; videoMsg.hidden = false; };
     video.src = 'assets/video/' + id + '.mp4';
     dlgVideo.showModal();
   }
+  video.addEventListener('play', () => {
+    const bgm = document.getElementById('bgm');
+    if (bgm) bgm.pause();
+  });
   dlgVideo.addEventListener('close', () => {
     video.pause();
     video.removeAttribute('src');
@@ -198,7 +204,8 @@
 
   const audio = document.getElementById('bgm');
   const btnMusic = document.getElementById('btn-music');
-  audio.volume = 0.05;
+  audio.volume = 0.025;
+  window.pauseBgm = function () { audio.pause(); };
 
   function syncMusicUI() { btnMusic.setAttribute('aria-pressed', String(!audio.paused)); }
   audio.addEventListener('play', syncMusicUI);
