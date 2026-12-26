@@ -131,16 +131,36 @@
   }
   const player = new Audio();
   player.preload = 'auto';
+  let currentSound = null;
+  let soundToken = 0;
+
+  function stopSound() {
+    soundToken += 1;
+    player.pause();
+    currentSound = null;
+  }
+
   function playSound(animal) {
+    const token = ++soundToken;
     findSound(animal).then((url) => {
-      if (!url) return;
+      if (!url || token !== soundToken) return;
       try {
         const abs = new URL(url, location.href).href;
         if (player.src !== abs) player.src = abs;
         player.currentTime = 0;
+        currentSound = animal;
         player.play().catch(() => {});
       } catch (_) { }
     });
+  }
+
+  // Klik sekali -> main; klik semasa main -> berhenti; klik selepas berhenti -> main dari awal.
+  function toggleSound(animal) {
+    if (currentSound === animal && !player.paused && !player.ended) {
+      stopSound();
+      return;
+    }
+    playSound(animal);
   }
 
   function shuffle(a) {
@@ -183,6 +203,7 @@
 
   function build(level) {
     lv = level;
+    stopSound();
     DATA = Array.isArray(level.pairs) ? level.pairs : [];
     mode = level.mode || 'word';
     cardWrap.replaceChildren();
@@ -405,7 +426,7 @@
     if (!card) return;
     const i = +card.dataset.slot;
     if (!selected) {
-      if (mode === 'sound' && DATA[i]) playSound(DATA[i].animal);
+      if (mode === 'sound' && DATA[i]) toggleSound(DATA[i].animal);
       return;
     }
     const other = occupied(i);
@@ -433,13 +454,13 @@
 
     done = true;
     checkBtn.disabled = true;
-    setTimeout(() => window.showMarkah(betul, recs.length, 'seret'), 700);
+    setTimeout(() => window.showMarkah(betul, recs.length, 'seret-main/' + lv.id), 700);
   });
 
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     const [name, param] = raw.split('/');
-    if (name !== 'seret-main') return;
+    if (name !== 'seret-main') { stopSound(); return; }
     const level = LEVELS.find((l) => l.id === param);
     if (!level) { location.hash = 'seret'; return; }
     build(level);

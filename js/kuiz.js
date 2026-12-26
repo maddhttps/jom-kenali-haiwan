@@ -99,7 +99,7 @@
   next.addEventListener('click', () => {
     if (!lv) return;
     if (++i < list.length) return show();
-    window.showMarkah(score, list.length, 'kuiz');
+    window.showMarkah(score, list.length, 'soalan/' + lv.id);
   });
 
   function start(level) {
