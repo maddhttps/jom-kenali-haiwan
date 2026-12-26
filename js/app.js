@@ -198,7 +198,7 @@
 
   const audio = document.getElementById('bgm');
   const btnMusic = document.getElementById('btn-music');
-  audio.volume = 0.1;
+  audio.volume = 0.05;
 
   function syncMusicUI() { btnMusic.setAttribute('aria-pressed', String(!audio.paused)); }
   audio.addEventListener('play', syncMusicUI);
