@@ -1,7 +1,5 @@
 (() => {
   'use strict';
-  /* Kuiz: pilih tahap di #kuiz, soalan dimainkan di #soalan/<tahap> (cth. #soalan/mudah).
-     Data: window.QUIZ.levels (js/data.js). Gambar: assets/quiz/<folder>/Soalan_<nn>/ */
   const $ = (s) => document.querySelector(s);
   const LEVELS = (window.QUIZ && window.QUIZ.levels) || [];
   const opts = Array.from(document.querySelectorAll('#scr-soalan .opt'));
@@ -15,8 +13,6 @@
   const base = (k) => 'assets/quiz/' + lv.folder + '/Soalan_' + String(k + 1).padStart(2, '0') + '/';
   const pad2 = (k) => String(k + 1).padStart(2, '0');
 
-  /* Gambar untuk kotak soalan / butang pilihan. Jika fail ada, .has-img ditambah dan
-     teks asal disembunyikan oleh CSS. Jika tiada, elemen kekal seperti biasa (teks). */
   function setBg(el, stem) {
     const tok = (el._bt = (el._bt || 0) + 1);
     el.classList.remove('has-img');
@@ -34,7 +30,7 @@
     })(0);
   }
 
-  function setPic(stem, emoji) {                      // gambar haiwan; emoji jika fail tiada
+  function setPic(stem, emoji) {
     const tok = (img._pt = (img._pt || 0) + 1);
     img.dataset.emoji = emoji;
     img.classList.add('no-img'); img.style.backgroundImage = '';
@@ -47,7 +43,6 @@
     })(0);
   }
 
-  /* Muat awal gambar soalan seterusnya supaya tukaran soalan licin */
   function preload(k) {
     if (!lv || k >= list.length) return;
     const d = 'assets/quiz/' + lv.folder + '/Soalan_' + pad2(k) + '/';
@@ -67,7 +62,6 @@
     const q = list[i]; answered = false;
     const dir = base(i);
 
-    // Soalan: teks (untuk pembaca skrin / jika gambar tiada) + gambar kotak soalan
     box.textContent = q.q;
     setBg(box, dir + 'soalan');
 
@@ -105,7 +99,7 @@
   next.addEventListener('click', () => {
     if (!lv) return;
     if (++i < list.length) return show();
-    window.showMarkah(score, list.length, 'kuiz');   // skrin markah dikongsi (lihat app.js)
+    window.showMarkah(score, list.length, 'kuiz');
   });
 
   function start(level) {
@@ -121,7 +115,7 @@
     const [name, param] = raw.split('/');
     if (name !== 'soalan') return;
     const level = LEVELS.find((l) => l.id === param);
-    if (!level) { location.hash = 'kuiz'; return; }   // tahap tak sah -> balik ke pilihan tahap
+    if (!level) { location.hash = 'kuiz'; return; }
     start(level);
   }
   window.addEventListener('hashchange', route);
