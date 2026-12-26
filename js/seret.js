@@ -1,14 +1,3 @@
-/* Seret dan Lepas — 3 tahap: Mudah (ciri tubuh badan), Sederhana (bahagian badan), Susah (bunyi haiwan).
-   Data: window.SERET.levels (js/data.js).
-   Gambar haiwan: assets/animals/<id>.png (sama seperti info haiwan).
-   Gambar khas Sederhana (pilihan): assets/seret/<id>-kad.png, <id>-chip.png / <bahagian>.png.
-   Bunyi haiwan (Susah, pilihan): assets/suara/<id>.mp3 (juga .m4a, .ogg, .wav).
-
-   Semua kedudukan dalam unit stage 180 x 300 (sama seperti .pos dalam CSS).
-   Boleh guna tetikus, sentuhan, atau papan kekunci:
-     - seret chip ke kad, atau
-     - ketik chip (jadi pilihan), kemudian ketik kad.
-   Tahap Susah: ketik kad / ikon pembesar suara untuk dengar bunyi haiwan itu. */
 (() => {
   'use strict';
   const CFG = window.SERET || {};
@@ -30,17 +19,17 @@
     { x: 6, y: 112 }, { x: 64, y: 112 }, { x: 122, y: 112 },
     { x: 35, y: 186 }, { x: 93, y: 186 }
   ];
-  const CHIP_W = 44, CHIP_H = 26;                 // chip dalam kolam (sama saiz bila masuk slot)
+  const CHIP_W = 44, CHIP_H = 26;
   const CARD_W = 52, CARD_H = 72;
-  const CARD_BORDER = 1.2;                        // sama dengan border .pair-card
-  const SLOT = { x: 2.8, y: 2.8, w: 44, h: 26 };  // petak jawapan dalam kad
-  const IMG = { x: 2.8, y: 30, w: 44, h: 29.34 }; // ruang gambar kad (tahap Sederhana), nisbah 3:2
-  const IMG_BIG = { x: 2.8, y: 29.4, w: 44, h: 39.4 }; // gambar haiwan lebih besar (tahap Mudah)
+  const CARD_BORDER = 1.2;
+  const SLOT = { x: 2.8, y: 2.8, w: 44, h: 26 };
+  const IMG = { x: 2.8, y: 30, w: 44, h: 29.34 };
+  const IMG_BIG = { x: 2.8, y: 29.4, w: 44, h: 39.4 };
   const NAME = { x: 2.8, y: 60.5, w: 44, h: 8 };
-  const SOUND_AREA = { x: 0, y: 28.8, w: 49.6, h: 41 }; // ikon speaker + label (tahap Susah)
+  const SOUND_AREA = { x: 0, y: 28.8, w: 49.6, h: 41 };
 
-  const CHIP_FS = 4.4;                            // saiz fon chip ayat (tahap Sederhana)
-  const FEATURE_FS = 4.6;                         // saiz fon chip ciri (tahap Mudah)
+  const CHIP_FS = 4.4;
+  const FEATURE_FS = 4.6;
   const NOUN = { feature: 'ciri', word: 'perkataan', sound: 'haiwan' };
 
   const SPEAKER = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
@@ -52,12 +41,11 @@
   let lv = null;
   let DATA = [];
   let mode = 'word';
-  let recs = [];          // { el, animal, home, slot, locked }
+  let recs = [];
   let selected = null;
   let drag = null;
   let done = false;
 
-  /* ---------- Pembantu ---------- */
   const toastEl = document.getElementById('toast');
   let toastTimer;
   function toast(msg) {
@@ -83,7 +71,6 @@
     return e;
   }
 
-  /* Imej latar dengan fallback .no-img (emoji) bila fail tiada — sama seperti app.js */
   function setBg(el, src) {
     el.classList.add('no-img');
     el.style.backgroundImage = '';
@@ -95,12 +82,6 @@
     probe.src = src;
   }
 
-  /* Gambar sendiri untuk chip ayat dan kad haiwan (pilihan; tahap Sederhana).
-     bases = satu atau beberapa nama asas fail (tanpa sambungan), dicuba ikut urutan.
-     Ekstensi: .png -> .jpg -> .jpeg.
-     Jika ada, .has-img ditambah; jika semua tiada, fallback() dipanggil (jika ada).
-     Chip: assets/seret/<id>-chip  atau  assets/seret/<bahagian>  (cth. sayap.png)
-     Kad : assets/seret/<id>-kad   (dipaparkan dalam ruang gambar, bukan meregang kad) */
   function setArt(el, bases, fallback) {
     const list = (Array.isArray(bases) ? bases : [bases]).filter(Boolean);
     const exts = ['.png', '.jpg', '.jpeg'];
@@ -122,9 +103,6 @@
     })(0, 0);
   }
 
-  /* ---------- Bunyi haiwan (tahap Susah) ----------
-     Fail dicari ikut turutan: assets/suara/<id>.mp3 -> .m4a -> .ogg -> .wav
-     Jika tiada fail, tiada ralat dipaparkan (senyap sahaja). */
   const SOUND_EXT = ['.mp3', '.m4a', '.ogg', '.wav'];
   const soundUrls = {};
   function findSound(animal) {
@@ -161,7 +139,7 @@
         if (player.src !== abs) player.src = abs;
         player.currentTime = 0;
         player.play().catch(() => {});
-      } catch (_) { /* abaikan */ }
+      } catch (_) { }
     });
   }
 
@@ -176,10 +154,6 @@
   const slotEls = () => cardWrap.querySelectorAll('.pair-slot');
   const occupied = (i) => recs.find((r) => r.slot === i && !r.locked) || recs.find((r) => r.slot === i);
 
-  /* ---------- Gambar butang Hantar / Main Lagi ----------
-     Keadaan "hantar" guna data-img, keadaan "lagi" guna data-img-lagi.
-     Setiap atribut boleh senaraikan beberapa nama fail (pisah dengan |).
-     Jika semua fail tiada, butang kembali ke gaya CSS + teks .fb. */
   let btnTok = 0;
   function setBtn(state) {
     const lagi = state === 'lagi';
@@ -195,10 +169,10 @@
     checkBtn.classList.add('no-img');
     checkBtn.style.backgroundImage = '';
     (function next(i) {
-      if (i >= list.length) return;                 // tiada gambar: kekal fallback
+      if (i >= list.length) return;
       const probe = new Image();
       probe.onload = () => {
-        if (tok !== btnTok) return;                 // keadaan sudah bertukar
+        if (tok !== btnTok) return;
         checkBtn.style.backgroundImage = 'url("' + list[i] + '")';
         checkBtn.classList.remove('no-img');
       };
@@ -207,7 +181,6 @@
     })(0);
   }
 
-  /* ---------- Bina semula papan ---------- */
   function build(level) {
     lv = level;
     DATA = Array.isArray(level.pairs) ? level.pairs : [];
@@ -224,7 +197,6 @@
     if (scr) scr.dataset.level = lv.id;
     if (hintEl) hintEl.textContent = lv.hint || 'Seret jawapan ke haiwan yang betul.';
 
-    // Kad (susunan tetap: ikut DATA)
     DATA.forEach((item, i) => {
       const a = ANIMALS[item.animal];
       const g = CARD_GEO[i] || CARD_GEO[CARD_GEO.length - 1];
@@ -237,7 +209,6 @@
       card.append(slot);
 
       if (mode === 'sound') {
-        // Kad bunyi: ikon speaker + "letak bunyi <haiwan>"
         const sb = make('button', 'pos pair-sound', SOUND_AREA);
         sb.type = 'button';
         sb.setAttribute('aria-label', 'Dengar bunyi ' + a.name);
@@ -249,10 +220,8 @@
         img.setAttribute('role', 'img');
         img.setAttribute('aria-label', a.name);
         if (mode === 'feature') {
-          // Tahap Mudah: gambar haiwan sama seperti dalam info haiwan
           setBg(img, 'assets/animals/' + item.animal + '.png');
         } else {
-          // Tahap Sederhana: gambar kad khas jika ada; jika tiada, gambar info haiwan (atau emoji)
           setArt(img, 'assets/seret/' + item.animal + '-kad', () => setBg(img, 'assets/animals/' + item.animal + '.png'));
         }
         card.append(img);
@@ -265,7 +234,6 @@
       cardWrap.append(card);
     });
 
-    // Chip — susunan diacak supaya tidak sepadan terus dengan kad
     const order = shuffle(DATA.map((_, i) => i));
     order.forEach((di, k) => {
       const item = DATA[di];
@@ -274,13 +242,11 @@
       let chip;
 
       if (mode === 'feature') {
-        // Tahap Mudah: chip teks ciri tubuh badan
         chip = make('button', 'pos pair-chip chip-feature', { x: g.x, y: g.y, w: CHIP_W, h: CHIP_H, fs: FEATURE_FS });
         chip.type = 'button';
         chip.textContent = item.text;
         chip.setAttribute('aria-label', 'Seret ciri: ' + item.text);
       } else if (mode === 'sound') {
-        // Tahap Susah: chip gambar haiwan (sama seperti dalam info haiwan)
         chip = make('button', 'pos pair-chip chip-sound', { x: g.x, y: g.y, w: CHIP_W, h: CHIP_H });
         chip.type = 'button';
         chip.setAttribute('aria-label', 'Seret haiwan: ' + a.name);
@@ -291,12 +257,10 @@
         setBg(pic, 'assets/animals/' + item.animal + '.png');
         chip.append(pic);
       } else {
-        // Tahap Sederhana: chip ayat (sama seperti asal)
         chip = make('button', 'pos pair-chip', { x: g.x, y: g.y, w: CHIP_W, h: CHIP_H, fs: CHIP_FS });
         chip.type = 'button';
         chip.textContent = item.text;
         chip.setAttribute('aria-label', 'Seret: ' + item.text);
-        // Gambar chip: <haiwan>-chip.* atau nama bahagian (cth. sayap.png).
         setArt(chip, [
           'assets/seret/' + item.animal + '-chip',
           item.part ? 'assets/seret/' + item.part.toLowerCase() : ''
@@ -309,9 +273,6 @@
     });
   }
 
-  /* ---------- Animasi "terbang" ke kedudukan baharu ----------
-     Ukur kedudukan sekarang, ubah layout, kemudian animasi transform dari
-     kedudukan lama ke yang baharu. Menghalang "lompat" visual. */
   function flyTo(chip, apply) {
     const from = chip.getBoundingClientRect();
     chip.style.transform = '';
@@ -342,7 +303,7 @@
     });
     rec.slot = i;
     clearSel();
-    if (mode === 'sound' && DATA[i]) playSound(DATA[i].animal);   // main bunyi kad yang diisi
+    if (mode === 'sound' && DATA[i]) playSound(DATA[i].animal);
   }
 
   function sendHome(rec) {
@@ -353,7 +314,6 @@
     rec.slot = null;
   }
 
-  /* ---------- Pilihan (ketik chip, ketik kad) ---------- */
   function clearSel() {
     if (selected) selected.el.classList.remove('selected');
     selected = null;
@@ -366,7 +326,6 @@
     rec.el.classList.add('selected');
   }
 
-  /* ---------- Seret ---------- */
   function slotUnder(el) {
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2;
@@ -394,7 +353,7 @@
     if (!rec || rec.locked) return;
 
     drag = { rec, id: e.pointerId, sx: e.clientX, sy: e.clientY, dx: 0, dy: 0, moved: false };
-    try { chip.setPointerCapture(e.pointerId); } catch (_) { /* abaikan */ }
+    try { chip.setPointerCapture(e.pointerId); } catch (_) { }
     chip.classList.add('dragging');
     clearSel();
   });
@@ -419,9 +378,9 @@
     chip.classList.remove('dragging');
     slotEls().forEach((x) => x.classList.remove('hot'));
 
-    if (!moved) {                                  // ketikan, bukan seret
+    if (!moved) {
       chip.style.transform = '';
-      if (rec.slot != null) sendHome(rec);         // ketik chip yang sudah diletak = ambil balik
+      if (rec.slot != null) sendHome(rec);
       else toggleSel(rec);
       return;
     }
@@ -429,7 +388,7 @@
     if (slot) {
       const i = +slot.dataset.slot;
       const other = occupied(i);
-      if (other && other !== rec) {                // petak sudah diisi: pulang ke tempat asal
+      if (other && other !== rec) {
         sendHome(rec);
         return;
       }
@@ -441,7 +400,6 @@
   pool.addEventListener('pointerup', endDrag);
   pool.addEventListener('pointercancel', endDrag);
 
-  /* ---------- Ketik kad: letak chip terpilih, atau main bunyi (tahap Susah) ---------- */
   cardWrap.addEventListener('click', (e) => {
     const card = e.target.closest('.pair-card');
     if (!card) return;
@@ -455,7 +413,6 @@
     place(selected, i);
   });
 
-  /* ---------- Semak jawapan ---------- */
   checkBtn.addEventListener('click', () => {
     if (done || !lv) return;
 
@@ -476,17 +433,15 @@
 
     done = true;
     checkBtn.disabled = true;
-    // Tunjuk cincin hijau/merah sekejap, kemudian papar skrin markah (sama seperti kuiz).
     setTimeout(() => window.showMarkah(betul, recs.length, 'seret'), 700);
   });
 
-  /* ---------- Skrin aktif: #seret-main/<tahap> ---------- */
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     const [name, param] = raw.split('/');
     if (name !== 'seret-main') return;
     const level = LEVELS.find((l) => l.id === param);
-    if (!level) { location.hash = 'seret'; return; }   // tahap tak sah -> balik ke pilihan tahap
+    if (!level) { location.hash = 'seret'; return; }
     build(level);
   }
   window.addEventListener('hashchange', route);
