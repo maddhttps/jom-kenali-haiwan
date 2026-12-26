@@ -3,9 +3,6 @@
   const D = window.APP_DATA;
   const CHEVRON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg>';
 
-  /* ---------- Slot imej ----------
-     setImg(el, src | [src...]): cuba setiap fail ikut turutan. Jika tiada satu pun ada,
-     el kekal .no-img (fallback CSS). */
   function setImg(el, srcs) {
     const list = Array.isArray(srcs) ? srcs : [srcs];
     const tok = (el._imgTok = (el._imgTok || 0) + 1);
@@ -15,7 +12,7 @@
       if (i >= list.length) return;
       const probe = new Image();
       probe.onload = () => {
-        if (el._imgTok !== tok) return;           // elemen sudah digunakan semula untuk skrin lain
+        if (el._imgTok !== tok) return;           
         el.style.backgroundImage = 'url("' + list[i] + '")';
         el.classList.remove('no-img');
       };
@@ -23,9 +20,8 @@
       probe.src = list[i];
     })(0);
   }
-  document.querySelectorAll('[data-img]').forEach((el) => setImg(el, el.dataset.img.split('|')));   // 'a.jpg|b.png' = cuba ikut turutan
+  document.querySelectorAll('[data-img]').forEach((el) => setImg(el, el.dataset.img.split('|')));
 
-  /* ---------- Pembantu DOM ---------- */
   function el(tag, cls, geo, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -42,7 +38,6 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 1800);
   }
 
-  /* ---------- Skrin dinamik ---------- */
   const scrHabitat = document.getElementById('scr-habitat');
   const scrHaiwan = document.getElementById('scr-haiwan');
   const CHIP_X = [8, 65, 122];
@@ -104,7 +99,6 @@
     const dyn = document.getElementById('d-dyn');
     dyn.replaceChildren();
 
-    // Kad rajah berlabel
     dyn.append(el('div', 'pos card', { x: 10, y: 50, w: 160, h: 89 }));
     const im = el('div', 'pos animal-img', a.img);
     im.dataset.emoji = a.emoji;
@@ -119,7 +113,6 @@
       dyn.append(el('span', 'pos part-label', { x: p.label.x, y: p.label.y, w: p.label.w }, p.name));
     });
 
-    // Kad senarai bahagian badan
     const list = el('div', 'pos card list-card', { x: 10, y: 143, w: 160, h: 104 });
     const rows = a.parts.filter((p) => p.text);
     if (rows.length) {
@@ -133,7 +126,6 @@
     }
     dyn.append(list);
 
-    // Tonton Video
     const vc = el('button', 'pos card video-card', { x: 10, y: 251, w: 160, h: 41 });
     vc.type = 'button';
     vc.append(el('b', null, null, 'Tonton Video'), el('span', null, null, 'Nikmati video haiwan menarik'));
@@ -142,9 +134,6 @@
     dyn.append(vc);
   }
 
-  /* ---------- Paparan markah (dikongsi oleh Kuiz & Seret dan Padankan) ----------
-     score/total -> markah "betul/jumlah" + mesej yang sama seperti kuiz.
-     from = hash skrin yang dibuka semula bila tekan "Cuba Lagi?" (cth. 'kuiz', 'seret'). */
   const mScore = document.getElementById('m-score');
   const mMsg = document.getElementById('m-msg');
   const mAgain = document.getElementById('m-again');
@@ -158,7 +147,6 @@
     location.hash = 'markah';
   };
 
-  /* ---------- Navigasi (hash: #menu, #habitat/padang, #haiwan/kuda-belang) ---------- */
   const screens = Array.from(document.querySelectorAll('[data-screen]'));
   const names = screens.map((s) => s.dataset.screen);
   const stubName = document.getElementById('stub-name');
@@ -166,7 +154,7 @@
   function show(name, label) {
     let target = name || 'start';
     if (!names.includes(target)) {
-      stubName.textContent = label || target;     // skrin belum dibina
+      stubName.textContent = label || target;
       target = 'stub';
     }
     screens.forEach((s) => s.classList.toggle('is-active', s.dataset.screen === target));
@@ -175,7 +163,7 @@
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     const [name, param] = raw.split('/');
-    if (name === 'markah' && !markahOk) { location.hash = 'aktiviti'; return; }   // markah hanya selepas selesai aktiviti
+    if (name === 'markah' && !markahOk) { location.hash = 'aktiviti'; return; }
     if (name !== 'markah') markahOk = false;
     if (name === 'habitat') {
       if (D.habitats[param]) { renderHabitat(param); show('habitat'); } else show('stub-x', raw);
@@ -191,14 +179,11 @@
     if (go) location.hash = go.dataset.go;
   });
 
-  /* ---------- Animasi tekan butang ---------- */
-  // .tap-anim dimainkan setiap kali butang ditekan (lihat @keyframes btn-tap).
-  // Kelas dibuang selepas animasi tamat supaya tekan seterusnya main semula.
   document.addEventListener('pointerdown', (e) => {
     const btn = e.target.closest('button');
     if (!btn || btn.disabled || btn.classList.contains('pair-chip')) return;
     btn.classList.remove('tap-anim');
-    void btn.offsetWidth;                       // paksa reflow: ulang animasi
+    void btn.offsetWidth;
     btn.classList.add('tap-anim');
   }, { passive: true });
 
@@ -211,7 +196,6 @@
   window.addEventListener('hashchange', route);
   route();
 
-  /* ---------- Muzik latar ---------- */
   const audio = document.getElementById('bgm');
   const btnMusic = document.getElementById('btn-music');
 
@@ -225,7 +209,6 @@
     else audio.pause();
   });
 
-  // Browser menyekat auto-play; mulakan muzik pada sentuhan pertama (kecuali butang muzik sendiri)
   let autoTried = false;
   document.addEventListener('pointerdown', (e) => {
     if (autoTried || e.target.closest('#btn-music')) return;
@@ -233,7 +216,6 @@
     audio.play().catch(() => {});
   }, { passive: true });
 
-  /* ---------- Dialog info ---------- */
   const dlg = document.getElementById('dlg-info');
   document.getElementById('btn-info').addEventListener('click', () => dlg.showModal());
 })();
